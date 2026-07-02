@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>할일 목록</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>할일 목록</h1>
+      <p class="subtitle">오늘 해야 할 일을 관리하세요</p>
+      <p class="connection-status loading" id="connectionStatus">Firebase 연결 중...</p>
+      <pre class="error-detail hidden" id="errorDetail"></pre>
+    </header>
+
+    <form class="add-form" id="addForm">
+      <input
+        type="text"
+        id="todoInput"
+        class="todo-input"
+        placeholder="새 할일을 입력하세요..."
+        autocomplete="off"
+        maxlength="200"
+      >
+      <button type="submit" class="btn btn-primary">추가</button>
+    </form>
+
+    <div class="stats" id="stats">
+      <span id="todoCount">0개의 할일</span>
+    </div>
+
+    <ul class="todo-list" id="todoList"></ul>
+
+    <p class="empty-message" id="emptyMessage">할일이 없습니다. 새 할일을 추가해 보세요!</p>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/12.15.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/12.15.0/firebase-database-compat.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
